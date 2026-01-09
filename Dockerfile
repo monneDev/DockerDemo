@@ -7,7 +7,7 @@ COPY pom.xml .
 RUN mvn dependency:resolve
 
 COPY src ./src
-RUN mvn package -DskipTests
+RUN mvn clean package -DskipTests
 
 #STAGE 2  - Deploy Stage
 FROM eclipse-temurin:21-jdk-alpine AS deploy
